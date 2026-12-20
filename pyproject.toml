@@ -1,0 +1,6 @@
+[project]
+name = "fastapi-blog"
+version = "0.1.0"
+description = "用 FastAPI 搭建个人旅行博客"
+requires-python = ">=3.12"
+dependencies = ["fastapi[standard]==0.128.0"]
