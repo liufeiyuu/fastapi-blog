@@ -1,6 +1,6 @@
 # FastAPI 旅行博客
 
-跟着 [Corey Schafer 的 FastAPI 第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)，用 [main.py](main.py) 里的两篇旅行文章演示 HTML 页面和 JSON 接口。
+跟着 [Corey Schafer 的 FastAPI 第二集](https://www.youtube.com/watch?v=G4NIB9Rx9Qs)做一个旅行博客。[home.html](templates/home.html) 继承 [layout.html](templates/layout.html)，用 Jinja2 渲染游记。页面和 JSON 接口共用 [main.py](main.py) 里的文章列表。
 
 ## 本地运行
 
@@ -14,10 +14,25 @@ uv run --locked fastapi dev main.py
 
 ## 查看文章
 
-- [首页](http://127.0.0.1:8000/) 和 [文章页](http://127.0.0.1:8000/posts) 都显示第一篇文章的标题“京都鸭川散步”。
+- [首页](http://127.0.0.1:8000/) 和 [全部游记](http://127.0.0.1:8000/posts) 共用一个页面。点击封面查看大图，右上角可切换浅色、深色或跟随系统。
 - [文章列表接口](http://127.0.0.1:8000/api/posts) 返回两篇文章的 JSON。
 - [接口文档](http://127.0.0.1:8000/docs) 只列出 `GET /api/posts`。展开后点击 **Try it out → Execute** 即可查看返回值。
 
 在运行服务的终端按 `Ctrl+C` 停止。
 
-课程参考包括[第一集结束时的源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/15ecf6e41c9f21ff21c618558798770e24c7d503)和[完整视频](https://www.youtube.com/watch?v=iukOehU5aF4)。学习进度统一记录在 [AI Agent 学习笔记](https://github.com/liufeiyuu/ai-agent-book-notes/blob/main/notes/stage-05-plan.md#执行进度)。
+## 跟踪一次头像请求
+
+```python
+app.mount("/static", StaticFiles(directory="static"), name="static")
+```
+
+1. 打开首页时，Jinja2 执行 `url_for('static', path='profile_pics/default.jpg')`。它按 `name` 找到上面这条规则，用网址前缀 `/static` 生成[头像地址](http://127.0.0.1:8000/static/profile_pics/default.jpg)，写进 HTML 的 `src`。
+2. 浏览器请求这个地址时，`StaticFiles` 从 `directory` 指定的目录读取 [static/profile_pics/default.jpg](static/profile_pics/default.jpg)。目录相对于启动服务时的工作目录。请求不存在的文件会返回 404。
+
+在浏览器开发者工具的 Network 面板刷新首页，搜索 `default.jpg` 就能看到图片请求。样式表和脚本也走同一条规则。
+
+## 资源来源
+
+页面底部列出照片作者和原图链接。照片经缩放，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可使用。项目本地提供 [Bootstrap 5.3.8 样式表](static/vendor/bootstrap-LICENSE.txt) 和 [Microsoft Fluent Emoji 指南针图标](static/icons/LICENSE.txt)。
+
+课程参考包括[第二集结束时的源码](https://github.com/CoreyMSchafer/FastAPI-Full-Course/tree/c44eb650eceaeb163e79c99dd2f6337ad6fd8870)和[完整视频](https://www.youtube.com/watch?v=iukOehU5aF4)。学习进度统一记录在 [AI Agent 学习笔记](https://github.com/liufeiyuu/ai-agent-book-notes/blob/main/notes/stage-05-plan.md#执行进度)。

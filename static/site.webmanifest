@@ -1,0 +1,10 @@
+{
+  "name": "旅行博客",
+  "short_name": "旅行博客",
+  "start_url": "../",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "icons": [
+    { "src": "icons/compass.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}

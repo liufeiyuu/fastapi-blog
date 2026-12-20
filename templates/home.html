@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1 class="visually-hidden">旅行博客</h1>
+    <div class="row row-cols-1 row-cols-md-2 gx-0 gx-md-5 gy-5">
+        {% for post in posts %}
+            {% set cover = url_for('static', path='images/' ~ post.id ~ '.jpg') %}
+            <article class="col">
+                <a href="{{ cover }}">
+                    <img class="cover" src="{{ cover }}" alt="查看《{{ post.title }}》的大图">
+                </a>
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.content }}</p>
+                <div class="d-flex align-items-center gap-2 small text-body-secondary">
+                    <img class="rounded-circle object-fit-cover" width="32" height="32" alt=""
+                         src="{{ url_for('static', path='profile_pics/default.jpg') }}">
+                    <span>{{ post.author }}</span>
+                    <time class="ms-2" datetime="{{ post.date_posted }}">{{ post.date_posted }}</time>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% endblock %}

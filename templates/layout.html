@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if title %}{{ title }} · {% endif %}旅行博客</title>
+    <link rel="icon" href="{{ url_for('static', path='icons/compass.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', path='icons/compass.png') }}">
+    <link rel="manifest" href="{{ url_for('static', path='site.webmanifest') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/main.css') }}">
+    <script src="{{ url_for('static', path='js/theme.js') }}" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header class="border-bottom">
+        <nav class="container d-flex align-items-center flex-wrap gap-2 gap-sm-4 py-3" aria-label="主导航">
+            <a class="brand me-auto d-flex align-items-center gap-2" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', path='icons/compass.png') }}" alt="" width="38" height="38">
+                旅行博客
+            </a>
+            <a href="{{ url_for('posts') }}">全部游记</a>
+            <select id="theme" class="form-select form-select-sm w-auto" aria-label="页面主题">
+                <option value="auto">跟随系统</option>
+                <option value="light">浅色模式</option>
+                <option value="dark">深色模式</option>
+            </select>
+        </nav>
+    </header>
+
+    <main class="container my-4 my-md-5">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-auto border-top">
+        <div class="container py-3 d-flex flex-wrap gap-2 justify-content-between align-items-baseline small text-body-secondary">
+            <span>© <span id="year"></span> 旅行博客</span>
+            <details>
+                <summary>图片来源</summary>
+                <ul class="list-unstyled mt-2">
+                    <li>京都 · <a href="https://commons.wikimedia.org/wiki/File:Pontocho_riverside_restaurants_at_dusk_across_the_Kamo_River,_Kyoto,_December_2022.jpg">NevinThompson</a></li>
+                    <li>奈良 · <a href="https://commons.wikimedia.org/wiki/File:Japan_070416_Nara_01.jpg">Oren Rozen</a></li>
+                    <li>头像 · <a href="https://commons.wikimedia.org/wiki/File:Kamo_River_and_Pontocho_in_the_evening_-_July_2025.jpg">Tetiana Stepanets</a></li>
+                </ul>
+                <p>照片经缩放，采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 许可。</p>
+                <a href="https://github.com/microsoft/fluentui-emoji">指南针 · Microsoft Fluent Emoji</a>
+            </details>
+        </div>
+    </footer>
+</body>
+</html>
