@@ -1,6 +1,6 @@
 # FastAPI 旅行博客
 
-跟着 [Corey Schafer 的 FastAPI 第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)，从一个返回文章列表的接口开始。示例数据写在 [main.py](main.py) 中。
+跟着 [Corey Schafer 的 FastAPI 第一集](https://www.youtube.com/watch?v=7AMjmCTumuo)，用 [main.py](main.py) 里的两篇旅行文章演示 HTML 页面和 JSON 接口。
 
 ## 本地运行
 
@@ -12,11 +12,11 @@ uv run --locked fastapi dev main.py
 
 已有项目虚拟环境时，也可以直接运行 `.venv/bin/fastapi dev main.py`。
 
-## 第一个请求
+## 查看文章
 
-1. 打开 [文章列表](http://127.0.0.1:8000/api/posts)，找到标题“京都散步”。
-2. 把 `main.py` 里这篇文章的标题换成你喜欢的旅行目的地，保存并刷新页面。
-3. 在 [接口文档](http://127.0.0.1:8000/docs) 展开 `GET /api/posts`，点击 **Try it out → Execute**，对照返回的 JSON 和 `get_posts()` 的返回值。
+- [首页](http://127.0.0.1:8000/) 和 [文章页](http://127.0.0.1:8000/posts) 都显示第一篇文章的标题“京都鸭川散步”。
+- [文章列表接口](http://127.0.0.1:8000/api/posts) 返回两篇文章的 JSON。
+- [接口文档](http://127.0.0.1:8000/docs) 只列出 `GET /api/posts`。展开后点击 **Try it out → Execute** 即可查看返回值。
 
 在运行服务的终端按 `Ctrl+C` 停止。
 
