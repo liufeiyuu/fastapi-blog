@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <article class="post mx-auto">
+        <h1 class="mb-3">{{ post.title }}</h1>
+        {% include "byline.html" %}
+        {% set cover = url_for('static', path='images/' ~ post.id ~ '.jpg') %}
+        <a href="{{ cover }}">
+            <img class="cover my-4" src="{{ cover }}" alt="查看《{{ post.title }}》的大图">
+        </a>
+        <p class="fs-5">{{ post.content }}</p>
+
+        {# 课程后续接入作者权限和写入接口。 #}
+        <div class="border-top pt-3 mt-4 d-flex gap-2 align-items-center">
+            <a class="me-auto" href="{{ url_for('posts') }}">← 返回游记列表</a>
+            <button class="btn btn-sm btn-outline-secondary" disabled>编辑</button>
+            <button class="btn btn-sm btn-outline-danger" type="button"
+                    onclick="document.getElementById('delete-post').showModal()">删除</button>
+        </div>
+        <dialog id="delete-post" class="rounded-3 border p-4" aria-labelledby="delete-title">
+            <h2 class="h5 mt-0" id="delete-title">删除《{{ post.title }}》？</h2>
+            <p>删除功能尚未开放。</p>
+            <form method="dialog" class="d-flex justify-content-end gap-2">
+                <button class="btn btn-outline-secondary" autofocus>取消</button>
+                <button class="btn btn-danger" disabled>确认删除</button>
+            </form>
+        </dialog>
+    </article>
+{% endblock %}

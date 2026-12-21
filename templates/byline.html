@@ -1,0 +1,6 @@
+<div class="d-flex align-items-center gap-2 small text-body-secondary">
+    <img class="rounded-circle object-fit-cover" width="32" height="32" alt=""
+         src="{{ url_for('static', path='profile_pics/default.jpg') }}">
+    <span>{{ post.author }}</span>
+    <time class="ms-2" datetime="{{ post.date_posted }}">{{ post.date_posted }}</time>
+</div>

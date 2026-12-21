@@ -1,6 +1,12 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.exception_handlers import (
+    http_exception_handler,
+    request_validation_exception_handler,
+)
+from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 app = FastAPI(title="旅行博客")
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -24,6 +30,14 @@ posts: list[dict] = [
 ]
 
 
+def get_post_or_404(post_id: int):
+    for post in posts:
+        if post["id"] == post_id:
+            return post
+
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found")
+
+
 @app.get("/", name="home", include_in_schema=False)
 @app.get("/posts", name="posts", include_in_schema=False)
 def home(request: Request):
@@ -34,6 +48,56 @@ def home(request: Request):
     )
 
 
+@app.get("/posts/{post_id}", include_in_schema=False)
+def post_page(request: Request, post_id: int):
+    post = get_post_or_404(post_id)
+    return templates.TemplateResponse(
+        request=request,
+        name="post.html",
+        context={"post": post, "title": post["title"][:50]},
+    )
+
+
 @app.get("/api/posts")
 def get_posts():
     return posts
+
+
+@app.get("/api/posts/{post_id}")
+def get_post(post_id: int):
+    return get_post_or_404(post_id)
+
+
+def is_api_request(request: Request) -> bool:
+    path = request.url.path
+    return path == "/api" or path.startswith("/api/")
+
+
+def error_page(request: Request, status_code: int, message: str, headers=None):
+    return templates.TemplateResponse(
+        request=request,
+        name="error.html",
+        context={"title": status_code, "message": message},
+        status_code=status_code,
+        headers=headers,
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def handle_http_error(request: Request, exc: StarletteHTTPException):
+    if is_api_request(request):
+        return await http_exception_handler(request, exc)
+
+    message = exc.detail
+    if exc.status_code == status.HTTP_404_NOT_FOUND:
+        message = "没有找到这篇游记。" if "post_id" in request.path_params else "没有找到这个页面。"
+    return error_page(request, exc.status_code, message, exc.headers)
+
+
+@app.exception_handler(RequestValidationError)
+async def handle_validation_error(request: Request, exc: RequestValidationError):
+    if is_api_request(request):
+        return await request_validation_exception_handler(request, exc)
+
+    message = "游记 ID 必须是整数，例如 1 或 2。"
+    return error_page(request, status.HTTP_422_UNPROCESSABLE_CONTENT, message)

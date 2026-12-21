@@ -28,6 +28,7 @@ summary:hover {
 }
 
 .brand,
+h1,
 h2 {
     font-family: "Songti SC", "Noto Serif CJK SC", serif;
     font-weight: 700;
@@ -52,6 +53,18 @@ h2 {
 
 article p {
     line-height: 1.9;
+}
+
+.post {
+    max-width: 46rem;
+}
+
+.post .cover {
+    aspect-ratio: 16 / 9;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 45%);
 }
 
 details a {
