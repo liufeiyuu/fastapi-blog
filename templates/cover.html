@@ -1,0 +1,6 @@
+{% if post.cover %}
+    {% set cover = url_for('static', path=post.cover) %}
+    <a href="{{ cover }}">
+        <img class="cover" src="{{ cover }}" alt="查看《{{ post.title }}》的大图">
+    </a>
+{% endif %}

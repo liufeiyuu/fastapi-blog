@@ -4,11 +4,8 @@
     <article class="post mx-auto">
         <h1 class="mb-3">{{ post.title }}</h1>
         {% include "byline.html" %}
-        {% set cover = url_for('static', path='images/' ~ post.id ~ '.jpg') %}
-        <a href="{{ cover }}">
-            <img class="cover my-4" src="{{ cover }}" alt="查看《{{ post.title }}》的大图">
-        </a>
-        <p class="fs-5">{{ post.content }}</p>
+        {% include "cover.html" %}
+        <p class="fs-5 mt-4">{{ post.content }}</p>
 
         {# 课程后续接入作者权限和写入接口。 #}
         <div class="border-top pt-3 mt-4 d-flex gap-2 align-items-center">

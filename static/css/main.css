@@ -47,12 +47,22 @@ h2 {
 }
 
 h2 {
-    margin: 1.5rem 0 0.75rem;
+    margin: 0 0 0.75rem;
     font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+article a + h2,
+.post .cover {
+    margin-top: 1.5rem;
 }
 
 article p {
     line-height: 1.9;
+    white-space: pre-line;
+}
+
+article {
+    overflow-wrap: anywhere;
 }
 
 .post {
